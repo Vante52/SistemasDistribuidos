@@ -7,6 +7,8 @@ import com.puj.services.ServicioBiblioteca;
 
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class client {
@@ -17,6 +19,9 @@ public class client {
 
         Registry reg = LocateRegistry.getRegistry(server, port);
         ServicioBiblioteca svc = (ServicioBiblioteca) reg.lookup(bind);
+
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        System.out.println("[" + dtf.format(LocalDateTime.now()) + "] Conexión exitosa al servidor RMI " + server + ":" + port);
 
         Scanner sc = new Scanner(System.in);
         System.out.println("Cliente conectado a " + server + ":" + port);

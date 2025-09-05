@@ -16,8 +16,10 @@ public class ServicioBibliotecaImpl extends UnicastRemoteObject implements Servi
         super(); // exporta el stub
         this.url = url; this.user = user; this.password = password;
     }
+
     @Override
     public RespuestaPrestamo prestamoByIsbn(String isbn, String userId) throws RemoteException {
+        System.out.println("[" + java.time.LocalDateTime.now() + "] Invocación de prestamoByIsbn | isbn: " + isbn + ", userId: " + userId);
         Objects.requireNonNull(isbn, "isbn");
         try (Connection c = getConn()) {
             c.setAutoCommit(false);
@@ -72,6 +74,7 @@ public class ServicioBibliotecaImpl extends UnicastRemoteObject implements Servi
 
     @Override
     public RespuestaPrestamo prestamoByTitle(String title, String userId) throws RemoteException {
+        System.out.println("[" + java.time.LocalDateTime.now() + "] Invocación de prestamoByTitle | title: " + title + ", userId: " + userId);
         Objects.requireNonNull(title, "title");
         try (Connection c = getConn()) {
             c.setAutoCommit(false);
@@ -104,8 +107,9 @@ public class ServicioBibliotecaImpl extends UnicastRemoteObject implements Servi
     }
 
 
-@Override
+    @Override
     public Peticiones queryByIsbn(String isbn) throws RemoteException {
+        System.out.println("[" + java.time.LocalDateTime.now() + "] Invocación de queryByIsbn | isbn: " + isbn);
         try (Connection c = getConn()) {
             String title;
             int total;
@@ -137,6 +141,7 @@ public class ServicioBibliotecaImpl extends UnicastRemoteObject implements Servi
 
     @Override
     public Respuesta returnByIsbn(String isbn, String userId) throws RemoteException {
+        System.out.println("[" + java.time.LocalDateTime.now() + "] Invocación de returnByIsbn | isbn: " + isbn + ", userId: " + userId);
         try (Connection c = getConn()) {
             c.setAutoCommit(false);
             try {
