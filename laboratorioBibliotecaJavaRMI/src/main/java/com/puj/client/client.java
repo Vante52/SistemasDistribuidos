@@ -13,7 +13,7 @@ import java.util.Scanner;
 
 public class client {
     public static void main(String[] args) throws Exception {
-        String server = System.getProperty("SERVER_HOST", "127.0.0.1");
+        String server = System.getProperty("SERVER_HOST", "10.30.75.8");
         int port      = Integer.parseInt(System.getProperty("RMI_PORT", "1099"));
         String bind   = System.getProperty("BIND_NAME", "LibraryService");
 
